@@ -31,49 +31,40 @@ export default function Home() {
     <div className="flex flex-col gap-24 md:gap-32 pb-24 overflow-hidden">
       
       {/* Hero Section */}
-      <section className="relative pt-12 md:pt-20 pb-16 md:pb-24 overflow-hidden islamic-star-pattern">
-        {/* Soft manuscript ambient radial light */}
-        <div className="ambient-glow-hero" />
-        <div className="ambient-glow-circle top-10 right-10 w-96 h-96 bg-primary/20 dark:bg-primary/30" />
-        <div className="ambient-glow-circle top-40 left-10 w-80 h-80 bg-accent/20 dark:bg-accent/25" />
-
+      <section className="home-hero relative pt-12 md:pt-20 pb-16 md:pb-24 overflow-hidden">
         <div className="container mx-auto px-4 md:px-8 relative z-10 flex flex-col items-center text-center">
           
           {/* Subtle Islamic Luxury badge */}
           <div className="inline-flex items-center gap-2 py-1.5 px-5 rounded-full bg-surface/80 dark:bg-surface/60 border border-accent/40 backdrop-blur-md text-foreground text-xs md:text-sm font-semibold mb-8 shadow-xs">
             <span className="text-accent text-xs">✦</span>
-            <span className="font-heading font-bold text-primary dark:text-accent">استديو مَجْد الفاخر</span>
+            <span className="font-heading font-bold text-primary dark:text-accent">القرآن الكريم</span>
             <span className="text-accent/60">•</span>
-            <span className="text-muted-foreground font-medium">الإنتاج الصوتي والمرئي للقرآن الكريم</span>
+            <span className="text-muted-foreground font-medium">قراءة وتلاوة في مساحة واحدة</span>
             <span className="text-accent text-xs">✦</span>
           </div>
 
           {/* Hero Main Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold font-heading text-foreground max-w-4xl tracking-tight leading-[1.18] mb-6">
-            خلّي صوت تلاوتك يوصل <span className="text-gold-gradient relative inline-block">بأفخم نقاء وأجلّ صورة</span>.
+            اقرأ القرآن الكريم <span className="text-gold-gradient relative inline-block">بتدبّر وسكينة</span>
           </h1>
 
           {/* Hero Subtitle */}
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed font-sans">
-            الاستديو الدولي الرائد في هندسة وإنتاج تلاوات القرآن الكريم. من أول تسجيل بهاتفك المحمول وحتى أضخم مشاريع الختمات، نضمن لك نقاءً صوتياً عالمياً وإخراجاً مرئياً سينمائياً يليق بجلال كلام الله.
+            افتح المصحف واقرأ السور والآيات بسهولة، أو انتقل إلى استديو مجد لتسجيل تلاوتك والارتقاء بصوتها.
           </p>
           
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 w-full sm:w-auto mb-16">
+          <div className="liquid-glass-panel flex flex-wrap items-center justify-center gap-4 w-full sm:w-auto p-3 sm:p-4 rounded-[2rem] mb-16">
             <Button size="xl" asChild className="w-full sm:w-auto text-base h-13 px-8 shadow-md shadow-primary/25 btn-interactive gap-2 bg-primary hover:bg-primary-hover text-primary-foreground border border-accent/30">
-              <a
-                href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/\+/g, "")}?text=${encodeURIComponent("السلام عليكم، أرغب في فحص تسجيل تلاوتي والحصول على عينة مجانية.")}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Sparkles className="w-4 h-4 text-accent" />
-                <span className="font-semibold">ابدأ تسجيلك الأول (عينة مجانية)</span>
-              </a>
+              <Link href="/quran">
+                <BookOpen className="w-4 h-4 text-accent" />
+                <span className="font-semibold">ابدأ قراءة القرآن الكريم</span>
+              </Link>
             </Button>
             <Button size="xl" variant="outline" asChild className="w-full sm:w-auto text-base h-13 px-8 gap-2.5 btn-interactive border-accent/50 text-foreground hover:bg-surface-secondary/80">
               <Link href="/guide">
-                <Smartphone className="h-5 w-5 text-accent" />
-                <span>دليل المبتدئين للتسجيل</span>
+                <Mic className="h-5 w-5 text-accent" />
+                <span>سجّل تلاوتك في الاستديو</span>
               </Link>
             </Button>
             <Button size="xl" variant="ghost" asChild className="w-full sm:w-auto text-base h-13 px-8 gap-2.5 btn-interactive text-foreground hover:text-accent">

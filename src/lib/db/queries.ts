@@ -617,6 +617,17 @@ export function findUserById(id: string): UserRecord | null {
   return row ? mapUserRow(row) : null;
 }
 
+export function updateUserProfile(id: string, name: string, phone?: string): UserRecord | null {
+  const db = getDatabase();
+  const result = db.prepare(`
+    UPDATE users
+    SET name = ?, phone = ?
+    WHERE id = ? AND role = 'user'
+  `).run(name.trim(), phone?.trim() || null, id);
+
+  return result.changes > 0 ? findUserById(id) : null;
+}
+
 export function createUser(data: {
   name: string;
   email: string;

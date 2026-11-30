@@ -135,7 +135,7 @@ export default function ServicesPage() {
                     ))}
                   </div>
                 )}
-              </CardHeader>18eb 5cdf
+              </CardHeader>
 
               <CardContent className="pt-4 border-t border-border/50">
                 <div className="flex flex-col sm:flex-row gap-3">

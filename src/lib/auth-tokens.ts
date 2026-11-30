@@ -10,7 +10,7 @@ export async function signSessionToken(
 ): Promise<string> {
   const enc = new TextEncoder();
   const expiresAt = Date.now() + durationMs;
-  const userEnc = encodeURIComponent(username);
+  const userEnc = encodeURIComponent(username).replace(/\./g, '%2E');
   const payload = `${userEnc}.${role}.${expiresAt}`;
 
   const key = await crypto.subtle.importKey(
@@ -36,30 +36,25 @@ export async function verifySessionToken(
     if (!token) return { valid: false };
 
     const parts = token.split('.');
-    let username: string;
-    let role: 'user' | 'admin';
-    let expiresAt: number;
-    let signatureHex: string;
-    let payload: string;
-
-    if (parts.length === 4) {
-      const [userEnc, r, expStr, sig] = parts;
-      username = decodeURIComponent(userEnc);
-      role = r === 'admin' ? 'admin' : 'user';
-      expiresAt = Number(expStr);
-      signatureHex = sig;
-      payload = `${userEnc}.${r}.${expStr}`;
-    } else if (parts.length === 3) {
-      // Backward compatibility for 3-part tokens
-      const [userRaw, expStr, sig] = parts;
-      username = decodeURIComponent(userRaw);
-      role = username === 'Khelad@attia' || username === 'admin' ? 'admin' : 'user';
-      expiresAt = Number(expStr);
-      signatureHex = sig;
-      payload = `${userRaw}.${expStr}`;
-    } else {
+    if (parts.length < 3) {
       return { valid: false };
     }
+
+    const signatureHex = parts[parts.length - 1];
+    const expStr = parts[parts.length - 2];
+    const rolePart = parts[parts.length - 3];
+    const isRolePart = parts.length >= 4 && (rolePart === 'admin' || rolePart === 'user');
+    const userEnc = parts.slice(0, isRolePart ? -3 : -2).join('.');
+    const username = decodeURIComponent(userEnc);
+    const role: 'user' | 'admin' = isRolePart
+      ? rolePart
+      : username === 'Khelad@attia' || username === 'admin'
+        ? 'admin'
+        : 'user';
+    const expiresAt = Number(expStr);
+    const payload = isRolePart
+      ? `${userEnc}.${rolePart}.${expStr}`
+      : `${userEnc}.${expStr}`;
 
     if (isNaN(expiresAt) || Date.now() > expiresAt) {
       return { valid: false };
