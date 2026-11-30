@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import * as React from "react";
-import { Alexandria, IBM_Plex_Sans_Arabic, Amiri, Noto_Naskh_Arabic } from "next/font/google";
+import {
+  Alexandria,
+  IBM_Plex_Sans_Arabic,
+  Amiri,
+  Noto_Naskh_Arabic
+} from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
