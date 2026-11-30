@@ -1,0 +1,604 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+/* ==========================================================
+   OFFICIAL KING FAHD GLORIOUS QURAN PRINTING COMPLEX (KFGQPC)
+   UTHMANIC SCRIPT FONT (HAFS NARRATION OF ASIM)
+   Source: https://fonts.qurancomplex.gov.sa/ (Madinah Mushaf)
+   Local Assets: /fonts/UthmanicHafs1Ver18.woff2 & .ttf
+   ========================================================== */
+@font-face {
+  font-family: 'KFGQPC HAFS Uthmanic Script';
+  src: url('/fonts/UthmanicHafs1Ver18.woff2') format('woff2'),
+       url('/fonts/UthmanicHafs1Ver18.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KFGQPC Uthmanic Script HAFS';
+  src: url('/fonts/UthmanicHafs1Ver18.woff2') format('woff2'),
+       url('/fonts/UthmanicHafs1Ver18.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'UthmanicHafs';
+  src: url('/fonts/UthmanicHafs1Ver18.woff2') format('woff2'),
+       url('/fonts/UthmanicHafs1Ver18.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ==========================================================
+     ISLAMIC LUXURY PREMIUM STUDIO PALETTE
+     Deep Emerald • Royal Forest • Rich Gold • Champagne • Warm Ivory
+     ========================================================== */
+  
+  /* Primary background: Warm Ivory */
+  --background: #F5F1E7;
+  /* Primary text: Royal Forest Green */
+  --foreground: #0B3028;
+
+  /* Surfaces */
+  --surface: #FFFFFF;
+  --surface-secondary: #EFE9DC;
+  --surface-elevated: #FAF7F0;
+  
+  --card: #FFFFFF;
+  --card-foreground: #0B3028;
+  
+  /* Neutral Muted */
+  --muted: #E6DEC9;
+  --muted-foreground: #4A635B;
+  
+  /* Primary brand: Deep Emerald Green */
+  --primary: #064E3B;
+  --primary-foreground: #F5F1E7;
+  --primary-hover: #0B3028;
+  --primary-glow: rgba(6, 78, 59, 0.25);
+
+  /* Secondary brand: Soft Emerald */
+  --secondary: #1C8062;
+  --secondary-foreground: #FFFFFF;
+  --secondary-hover: #064E3B;
+
+  /* Luxury accent: Rich Gold */
+  --accent: #D4AF62;
+  --accent-foreground: #101715;
+  --accent-hover: #C29B4F;
+  --accent-glow: rgba(212, 175, 98, 0.35);
+
+  /* Additional Luxury Tokens */
+  --champagne: #E8D5A5;
+  --deep-forest: #0B3028;
+  --midnight: #101715;
+  --soft-emerald: #1C8062;
+
+  /* Borders: Soft Warm Ivory with Gold undertones */
+  --border: #DDD3BD;
+  --border-subtle: rgba(212, 175, 98, 0.3);
+  --decorative: #D4AF62;
+  --ring: #D4AF62;
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(245, 241, 231, 0.88);
+  --glass-bg-hover: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(212, 175, 98, 0.28);
+  --glass-card: rgba(255, 255, 255, 0.85);
+  --glass-card-hover: rgba(255, 255, 255, 0.98);
+
+  /* Shadows: Architectural Dimensional Layers */
+  --shadow-subtle: 0 4px 20px -2px rgba(11, 48, 40, 0.06);
+  --shadow-elevated: 0 20px 40px -10px rgba(11, 48, 40, 0.12);
+  --shadow-gold: 0 8px 30px -4px rgba(212, 175, 98, 0.25);
+  --shadow-emerald: 0 12px 36px -6px rgba(6, 78, 59, 0.22);
+  --shadow-glass: 0 8px 32px 0 rgba(11, 48, 40, 0.08);
+
+  /* Motion Tokens */
+  --motion-fast: 200ms;
+  --motion-normal: 350ms;
+  --motion-page: 500ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --destructive: #A33A3A;
+  --destructive-foreground: #FFFFFF;
+}
+
+.dark, [data-theme="dark"] {
+  /* ==========================================================
+     CINEMATIC ISLAMIC STUDIO DARK MODE
+     Midnight Black • Royal Forest • Deep Emerald • Rich Gold
+     ========================================================== */
+  --background: #101715;
+  --foreground: #F5F1E7;
+
+  /* Surfaces */
+  --surface: #0E231D;
+  --surface-secondary: #142E26;
+  --surface-elevated: #1A3E34;
+  
+  --card: #0D211B;
+  --card-foreground: #F5F1E7;
+  
+  --muted: #163229;
+  --muted-foreground: #98B4AA;
+  
+  /* Primary brand: Soft Emerald (glowing on dark) */
+  --primary: #1C8062;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #25A27D;
+  --primary-glow: rgba(28, 128, 98, 0.35);
+
+  /* Secondary brand: Deep Emerald */
+  --secondary: #064E3B;
+  --secondary-foreground: #E8D5A5;
+  --secondary-hover: #0B3028;
+
+  /* Luxury accent: Rich Gold */
+  --accent: #D4AF62;
+  --accent-foreground: #101715;
+  --accent-hover: #E8D5A5;
+  --accent-glow: rgba(212, 175, 98, 0.4);
+
+  --champagne: #E8D5A5;
+  --deep-forest: #0B3028;
+  --midnight: #101715;
+  --soft-emerald: #1C8062;
+
+  /* Borders: Refined Metallic Gold Line */
+  --border: rgba(212, 175, 98, 0.22);
+  --border-subtle: rgba(28, 128, 98, 0.3);
+  --decorative: #D4AF62;
+  --ring: #D4AF62;
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(16, 23, 21, 0.88);
+  --glass-bg-hover: rgba(14, 35, 29, 0.95);
+  --glass-border: rgba(212, 175, 98, 0.22);
+  --glass-card: rgba(13, 33, 27, 0.78);
+  --glass-card-hover: rgba(18, 46, 38, 0.92);
+
+  /* Deep Architectural Shadows */
+  --shadow-subtle: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 20px 50px -8px rgba(0, 0, 0, 0.6);
+  --shadow-gold: 0 8px 32px 0 rgba(212, 175, 98, 0.2);
+  --shadow-emerald: 0 12px 40px -4px rgba(6, 78, 59, 0.45);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+
+  --destructive: #C24A4A;
+  --destructive-foreground: #FFFFFF;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-glow: var(--primary-glow);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-glow: var(--accent-glow);
+  
+  --color-decorative: var(--decorative);
+  --color-deep-forest: var(--deep-forest);
+  --color-champagne: var(--champagne);
+  --color-midnight: var(--midnight);
+  --color-soft-emerald: var(--soft-emerald);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-bg-hover: var(--glass-bg-hover);
+  --color-glass-border: var(--glass-border);
+  --color-glass-card: var(--glass-card);
+  --color-glass-card-hover: var(--glass-card-hover);
+
+  --font-sans: var(--font-ibm-plex), sans-serif;
+  --font-heading: var(--font-alexandria), sans-serif;
+  --font-quran: 'KFGQPC HAFS Uthmanic Script', 'KFGQPC Uthmanic Script HAFS', 'UthmanicHafs', var(--font-uthmanic), var(--font-amiri), var(--font-noto-naskh), serif;
+}
+
+@layer base {
+  *, ::after, ::before {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: background-color var(--motion-normal) var(--ease-standard),
+                color var(--motion-normal) var(--ease-standard);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  /* Quranic Uthmani Script & Naskh Typography - Authentic Madinah Mushaf */
+  .font-quran, .quran-text {
+    font-family: 'KFGQPC HAFS Uthmanic Script', 'KFGQPC Uthmanic Script HAFS', 'UthmanicHafs', var(--font-uthmanic), var(--font-amiri), var(--font-noto-naskh), serif !important;
+    direction: rtl;
+    text-align: justify;
+    text-align-last: center;
+    line-height: 2.45;
+    letter-spacing: 0;
+    word-spacing: 0.1em;
+    font-feature-settings: "cv01" on, "cv02" on, "liga" on, "calt" on, "mkmk" on, "mark" on;
+    font-variant-ligatures: common-ligatures contextual;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+  }
+}
+
+/* ==========================================================
+   PAGE TRANSITIONS & MOTION
+   ========================================================== */
+.page-transition-wrapper {
+  animation: pageFadeIn var(--motion-page) var(--ease-standard) forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Luxury Interactive Micro-interactions */
+.btn-interactive {
+  transition: transform var(--motion-fast) var(--ease-standard),
+              background-color var(--motion-fast) var(--ease-standard),
+              border-color var(--motion-fast) var(--ease-standard),
+              box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+.btn-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.btn-interactive:active {
+  transform: translateY(0);
+}
+
+.card-interactive {
+  transition: transform var(--motion-normal) var(--ease-standard),
+              border-color var(--motion-normal) var(--ease-standard),
+              box-shadow var(--motion-normal) var(--ease-standard);
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-elevated), var(--shadow-gold);
+}
+
+/* Focus Indicators with Rich Gold */
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   ISLAMIC LUXURY GEOMETRY & ARCHITECTURAL VISUALS
+   ========================================================== */
+
+/* Authentic 8-Point Star Islamic Geometric Pattern */
+.islamic-star-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF62' stroke-width='0.75' stroke-opacity='0.16'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Crect x='8.79' y='8.79' width='42.42' height='42.42' rx='0' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23D4AF62' fill-opacity='0.12'/%3E%3Cpath d='M0 0 L60 60 M60 0 L0 60' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+.dark .islamic-star-pattern, [data-theme="dark"] .islamic-star-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF62' stroke-width='0.75' stroke-opacity='0.18'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Crect x='8.79' y='8.79' width='42.42' height='42.42' rx='0' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23D4AF62' fill-opacity='0.15'/%3E%3Cpath d='M0 0 L60 60 M60 0 L0 60' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Islamic Interlocking Girih Arabesque Motif */
+.islamic-girih-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231C8062' stroke-width='0.8' stroke-opacity='0.14'%3E%3Cpolygon points='40,0 80,40 40,80 0,40'/%3E%3Cpolygon points='40,12 68,40 40,68 12,40' stroke='%23D4AF62' stroke-opacity='0.18'/%3E%3Ccircle cx='40' cy='40' r='14' stroke='%23D4AF62' stroke-opacity='0.22'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23D4AF62' fill-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Subtle Architectural Dot Mesh */
+.islamic-subtle-pattern {
+  background-image: radial-gradient(rgba(212, 175, 98, 0.25) 1.2px, transparent 1.2px);
+  background-size: 36px 36px;
+}
+
+/* Glassmorphism Navigation Bar with Gold Accent Border */
+.glass-nav {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px -4px rgba(11, 48, 40, 0.05);
+}
+
+.dark .glass-nav, [data-theme="dark"] .glass-nav {
+  box-shadow: 0 4px 30px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* Luxury Glass Card */
+.glass-card {
+  background-color: var(--glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-subtle);
+  transition: all var(--motion-normal) var(--ease-standard);
+}
+
+.glass-card:hover {
+  background-color: var(--glass-card-hover);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-elevated), var(--shadow-gold);
+}
+
+/* Luxury Manuscript Gold Frame (Double Border inspired by Madinah Quran Manuscripts) */
+.manuscript-frame {
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--border);
+}
+
+.manuscript-frame-gold {
+  position: relative;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px rgba(212, 175, 98, 0.45);
+}
+
+.manuscript-frame-gold::before,
+.manuscript-frame-gold::after {
+  content: '✦';
+  position: absolute;
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1;
+}
+.manuscript-frame-gold::before {
+  top: 4px;
+  right: 6px;
+}
+.manuscript-frame-gold::after {
+  bottom: 4px;
+  left: 6px;
+}
+
+/* Pure High-contrast Reading Surface for Quran */
+.quran-reading-surface {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-subtle);
+  border-radius: 16px;
+  padding: 36px;
+}
+
+.dark .quran-reading-surface, [data-theme="dark"] .quran-reading-surface {
+  box-shadow: var(--shadow-elevated), var(--shadow-emerald);
+  background-color: var(--card);
+}
+
+/* Ayah End Ornamental Marker */
+.ayah-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.45em;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.72em;
+  vertical-align: middle;
+  user-select: none;
+  unicode-bidi: isolate;
+  filter: drop-shadow(0 1px 2px rgba(212, 175, 98, 0.3));
+}
+
+/* ==========================================================
+   METALLIC GRADIENTS & LUXURY EFFECTS
+   ========================================================== */
+
+/* Metallic Gold Typography */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4AF62 0%, #F5E8C7 50%, #B88E3E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Deep Emerald Typography */
+.text-emerald-gradient {
+  background: linear-gradient(135deg, #064E3B 0%, #1C8062 60%, #34D399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-emerald-gradient, [data-theme="dark"] .text-emerald-gradient {
+  background: linear-gradient(135deg, #34D399 0%, #1C8062 50%, #A7F3D0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Luxury Gold Metallic Button/Badge Fill */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #D4AF62 0%, #E8D5A5 50%, #C29B4F 100%);
+  color: #101715;
+}
+
+.bg-emerald-gradient {
+  background: linear-gradient(135deg, #0B3028 0%, #064E3B 55%, #1C8062 100%);
+  color: #F5F1E7;
+}
+
+/* Atmospheric Studio Glows */
+.ambient-glow-hero {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1500px;
+  height: 650px;
+  background: radial-gradient(
+    ellipse 75% 65% at 50% -5%,
+    rgba(212, 175, 98, 0.22) 0%,
+    rgba(6, 78, 59, 0.28) 40%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .ambient-glow-hero, [data-theme="dark"] .ambient-glow-hero {
+  background: radial-gradient(
+    ellipse 75% 65% at 50% -5%,
+    rgba(212, 175, 98, 0.26) 0%,
+    rgba(28, 128, 98, 0.32) 45%,
+    transparent 80%
+  );
+}
+
+.ambient-glow-circle {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Floating Cinematic Waves */
+.cinematic-waves-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-color: var(--background);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cinematic-waves-bg::before,
+.cinematic-waves-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(160px);
+  opacity: 0.4;
+  animation: wave-float 22s ease-in-out infinite alternate;
+}
+
+.cinematic-waves-bg::before {
+  width: 65vw;
+  height: 65vh;
+  top: -20vh;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(6, 78, 59, 0.35) 0%, transparent 70%);
+}
+
+.cinematic-waves-bg::after {
+  width: 55vw;
+  height: 55vh;
+  bottom: -15vh;
+  right: -10vw;
+  background: radial-gradient(circle, rgba(212, 175, 98, 0.28) 0%, transparent 70%);
+  animation-delay: -11s;
+}
+
+@keyframes wave-float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, 3%) scale(1.03); }
+  100% { transform: translate(-3%, -4%) scale(0.97); }
+}
+
+/* Gold Shimmer Effect on Cards */
+.gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 98, 0.15) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.gold-shimmer:hover::after {
+  animation: shimmerMove 1.2s ease-in-out;
+}
+
+@keyframes shimmerMove {
+  100% {
+    right: 200%;
+  }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-transition-wrapper {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cinematic-waves-bg::before,
+  .cinematic-waves-bg::after {
+    animation: none !important;
+  }
+}

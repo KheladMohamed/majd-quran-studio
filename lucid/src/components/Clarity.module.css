@@ -1,0 +1,100 @@
+.section {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(110 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
+  color: var(--graphite);
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: calc(13.5 * var(--u));
+  white-space: nowrap;
+}
+
+.hLine {
+  display: block;
+  font-family: 'Geist', sans-serif;
+  font-size: calc(48 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  margin: -0.15em 0 -0.14em;
+}
+
+.sky {
+  color: var(--sky);
+}
+
+.serifSpan {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: calc(58.5 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0;
+}
+
+.paragraph {
+  width: 100%;
+  margin-top: calc(28 * var(--u));
+  font-family: 'Geist', sans-serif;
+  font-size: calc(15.3 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 18.4px;
+  text-box: trim-both cap alphabetic;
+  margin-block: calc(15.3 * var(--u) * 0.355 - 18.4px / 2);
+}
+
+.cards {
+  margin-top: calc(40 * var(--u));
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+}
+
+@media (min-width: 1024px) {
+  .section {
+    height: max(100svh, calc(900 * var(--u)));
+    padding: 0;
+    display: block;
+  }
+  
+  .headline {
+    position: absolute;
+    left: calc(28 * var(--u));
+    top: calc(172.55 * var(--u));
+    gap: calc(32.35 * var(--u));
+  }
+  
+  .hLine {
+    font-size: calc(115 * var(--u));
+  }
+  .serifSpan {
+    font-size: calc(140 * var(--u));
+  }
+  
+  .paragraph {
+    position: absolute;
+    right: calc(28 * var(--u));
+    top: calc(189 * var(--u));
+    width: calc(331 * var(--u));
+    margin-top: 0;
+  }
+  
+  .cards {
+    position: absolute;
+    left: calc(28 * var(--u));
+    right: calc(28 * var(--u));
+    bottom: calc(43 * var(--u));
+    margin-top: 0;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,28 @@
+:root {
+  --u: min(100vw / 415, 100svh / 760);
+  
+  --night: #02071C;
+  --white: #FFFFFF;
+  --ink: #161616;
+  --graphite: #3B3B3B;
+  --sky: #7FB5E8;
+  --blue: #40A3FF;
+  --blue-deep: #006FFF;
+  --blue-pale: #A6D4FF;
+  --card-top: #F6F6F6;
+  --card-bottom: #EAEAEA;
+  --muted: #898989;
+  --rule: #888888;
+  --glass: rgba(102,102,102,0.3);
+  --glass-button: rgba(255,255,255,0.15);
+  --shade: rgba(0,0,0,0.15);
+  --fog-tint: rgba(217,217,217,0.15);
+  --glow-core: rgba(255,217,200,0.95);
+  --glow-edge: rgba(232,160,190,0.45);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --u: min(100vw / 1440, 100svh / 800);
+  }
+}

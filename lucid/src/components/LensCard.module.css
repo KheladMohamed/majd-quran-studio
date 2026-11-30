@@ -1,0 +1,169 @@
+.card {
+  align-self: stretch;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+  padding: calc(24 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  margin-top: calc(40 * var(--u));
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+}
+
+.title {
+  color: var(--white);
+  font-family: 'Geist', sans-serif;
+  font-size: calc(15.3 * var(--u));
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-box: trim-both cap alphabetic;
+  margin-block: calc(15.3 * var(--u) * 0.355 - 1.15 * 15.3 * var(--u) / 2);
+}
+
+.rule {
+  border-top: 1px solid var(--rule);
+}
+
+.controls {
+  height: calc(28 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.signal {
+  display: flex;
+  gap: calc(8 * var(--u));
+  align-items: flex-start;
+}
+
+.signalIndex {
+  color: var(--muted);
+  font-family: 'Geist', sans-serif;
+  font-size: calc(13.4 * var(--u));
+  line-height: 0.953;
+  letter-spacing: -0.03em;
+}
+
+.signalText {
+  color: var(--white);
+  font-family: 'Geist', sans-serif;
+  font-size: calc(16.8 * var(--u));
+  font-weight: 500;
+  line-height: 0.953;
+  letter-spacing: -0.03em;
+}
+
+.btns {
+  display: flex;
+  gap: calc(4 * var(--u));
+}
+
+.btn {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  border-radius: 100px;
+  background: var(--glass-button);
+  color: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover {
+  transform: scale(1.08);
+}
+.btnIcon {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+  align-items: center;
+}
+
+.visual {
+  position: relative;
+  width: calc(175.694 * var(--u));
+  height: calc(175.694 * var(--u));
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  stroke-dasharray: 0 535.89; /* length = 2 * pi * 85.29 = 535.89 */
+}
+
+.scoreBox {
+  position: absolute;
+  left: calc(50% + 0.4 * var(--u));
+  top: calc(50% + 0.4 * var(--u));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(6.389 * var(--u));
+  align-items: center;
+}
+
+.scoreVal {
+  color: var(--white);
+  font-family: 'Geist', sans-serif;
+  font-size: calc(36.7 * var(--u));
+  line-height: 0.953;
+  letter-spacing: -0.04em;
+}
+.scoreLabel {
+  color: var(--white);
+  font-family: 'Geist', sans-serif;
+  font-size: calc(10.7 * var(--u));
+  font-weight: 500;
+  line-height: 0.953;
+  letter-spacing: -0.03em;
+}
+
+.metrics {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12.778 * var(--u));
+}
+
+.metricRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Geist', sans-serif;
+  font-size: calc(13.8 * var(--u));
+  font-weight: 500;
+  line-height: 0.953;
+  letter-spacing: -0.03em;
+}
+.metricLabel {
+  color: var(--white);
+}
+.metricVal {
+  color: var(--blue);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    position: absolute;
+    right: calc(28 * var(--u));
+    bottom: calc(28.75 * var(--u));
+    width: calc(335 * var(--u));
+    margin-top: 0;
+    align-self: auto;
+  }
+}

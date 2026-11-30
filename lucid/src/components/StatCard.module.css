@@ -1,0 +1,64 @@
+.wrapper {
+  flex: none;
+  width: 100%;
+}
+.card {
+  width: 100%;
+  height: calc(403 * var(--cu));
+  position: relative;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.value {
+  position: absolute;
+  left: calc(28 * var(--cu));
+  top: calc(34 * var(--cu));
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: calc(75 * var(--cu));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  margin: -0.12em 0 -0.16em;
+}
+
+.text {
+  position: absolute;
+  left: calc(28 * var(--cu));
+  top: calc(183 * var(--cu));
+  width: calc(392 * var(--cu));
+  font-family: 'Geist', sans-serif;
+  font-size: calc(19.2 * var(--cu));
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: calc(23 * var(--cu));
+  text-box: trim-both cap alphabetic;
+  margin-block: calc(19.2 * var(--cu) * 0.355 - 23 * var(--cu) / 2);
+}
+
+.index {
+  position: absolute;
+  right: calc(28 * var(--cu));
+  bottom: calc(28 * var(--cu));
+  font-family: 'Geist', sans-serif;
+  font-size: calc(19.2 * var(--cu));
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  margin: -0.15em 0 -0.14em;
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    flex: 0 1 calc(448 * var(--u));
+    min-width: 0;
+  }
+}

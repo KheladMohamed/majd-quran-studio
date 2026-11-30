@@ -1,0 +1,89 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sceneWrapper {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.comp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+.handPos {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.handInner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1084.6px;
+  height: 886.2px;
+}
+
+.handImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shadow {
+  position: absolute;
+  left: 241.7px;
+  top: 12.35px;
+  width: 98.4px;
+  height: 173.7px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.88);
+  filter: blur(6.7px);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(53 * var(--u));
+  color: var(--white);
+  font-family: 'Geist', sans-serif;
+  font-size: calc(26 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  margin: -0.15em 0 -0.14em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.percent {
+  display: inline-block;
+  width: 3.35em;
+  text-align: center;
+}
+
+.svgPath {
+  display: none;
+}
